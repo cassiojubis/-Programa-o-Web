@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> SISTEMA DE VOTAÇÃO</h1>
+    <button onclick="votar()">votar num candidato</button>
+    <div id="resultado"></div>
+
+    <script>
+        function votar(){
+        let candidato1 = 0;
+        let candidato2 = 0;
+        let branco = 0;
+    for(let i = 0; i < 5;i++){
+    let voto = prompt ("Digite o número do candidato que deseja votar: \n 1- Manoel Gomes \n 2- Tiririca \n 3- Branco");
+    if(voto == "1"){
+        candidato1++;
+    }
+    else if(voto =="2"){
+        candidato2++;
+    }else if(voto =="3"){
+        branco++;
+    }
+
+    }
+        alert("Votos para Manoel Gomes: " + candidato1 + "\nVotos para Tiririca: " + candidato2 + "\nVotos brancos: " + branco);
+    }
+    document.getElementById("resultado").innerHTML = "RESULTADO DA VOTAÇÃO:<br>"+
+    "Votos para Manoel Gomes: " + candidato1 + 
+    "<br>Votos para Tiririca: " + candidato2 + 
+    "<br>Votos brancos: " + branco;
+        
+    </script>
+</body>
+</html>

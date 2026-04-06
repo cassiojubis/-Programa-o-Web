@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto com soma e desconto</title>
+</head>
+
+<body>
+
+<button onclick="Comprar()">Comprar produtos</button>
+
+<div id="resultado"></div>
+
+<script>
+
+function Comprar(){
+
+    // array para armazenar produtos
+    let produtos = [];
+
+    // array para armazenar preços
+    let precos = [];
+
+    // variável para armazenar o total
+    let total = 0;
+
+    // variável para montar a lista
+    let lista = "";
+
+    for(let i = 0; i < 3; i++){
+
+        let nome = prompt("Digite o nome do produto:");
+        let preco = parseFloat(prompt("Digite o preço do produto "+nome+":"));
+
+        produtos.push(nome);
+        precos.push(preco);
+
+        total += preco;
+    }
+
+    let desconto;
+
+    if(total > 100){
+        desconto = total * 0.10;
+    }else{
+        desconto = total * 0.05;
+    }
+
+    let totalFinal = total - desconto;
+
+    for(let i = 0; i < produtos.length; i++){
+        lista += produtos[i] + ": R$ " + precos[i].toFixed(2) + "<br>";
+    }
+
+    document.getElementById("resultado").innerHTML =
+    "Produtos:<br>" + lista +
+    "<br>Total: R$ " + total.toFixed(2) +
+    "<br>Desconto: R$ " + desconto.toFixed(2) +
+    "<br>Total Final: R$ " + totalFinal.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>

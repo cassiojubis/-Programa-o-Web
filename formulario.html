@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+<h1> Sistema de Login </h1>
+Usuário:
+<input type="text" id="usuario">
+
+<br><br>
+
+Senha:
+<input type="password" id="senha">
+
+<br><br>
+
+<button onclick="login()">Entrar</button>
+
+<div id="resultado"></div>
+
+<script>
+
+let tentativas = 0;
+
+function login(){
+
+let usuario = document.getElementById("usuario").value;
+let senha = document.getElementById("senha").value;
+
+if(usuario == "admin" && senha == "1234"){
+
+document.getElementById("resultado").innerHTML =
+"Acesso permitido";
+
+}
+
+else{
+
+tentativas++;
+
+if(tentativas < 3){
+
+alert("Erro! Tentativa " + tentativas);
+
+}
+
+else{
+
+document.getElementById("resultado").innerHTML =
+"Usuário bloqueado";
+
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
